@@ -21,6 +21,7 @@ import '../widgets/restaurant/food_photo_proof_modal.dart';
 
 class RestaurantDashboardScreen extends StatefulWidget {
   final String merchantEmail;
+
   const RestaurantDashboardScreen({
     super.key,
     this.merchantEmail = 'resto@gocravestaff.ph',
@@ -95,22 +96,30 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
   void _acceptOrder(Map<String, dynamic> order) {
     setState(() {
       _incomingOrders.remove(order);
-      _preparingOrders.insert(0, {
-        'id': order['id'],
-        'customer': order['customer'],
-        'items': order['items'],
-        'note': order['note'],
-        'total': order['total'],
-        'time': 'Started just now',
-        'prepStep': 'Cooking in Kitchen',
-      });
+      _preparingOrders.insert(
+        0,
+        {
+          'id': order['id'],
+          'customer': order['customer'],
+          'items': order['items'],
+          'note': order['note'],
+          'total': order['total'],
+          'time': 'Started just now',
+          'prepStep': 'Cooking in Kitchen',
+        },
+      );
     });
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Order ${order['id']} accepted and moved to kitchen preparation.', style: GoogleFonts.poppins()),
+        content: Text(
+          'Order ${order['id']} accepted and moved to kitchen preparation.',
+          style: GoogleFonts.poppins(),
+        ),
         backgroundColor: brandColor,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
       ),
     );
   }
@@ -121,10 +130,15 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
     });
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Order ${order['id']} declined.', style: GoogleFonts.poppins()),
+        content: Text(
+          'Order ${order['id']} declined.',
+          style: GoogleFonts.poppins(),
+        ),
         backgroundColor: Colors.red,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
       ),
     );
   }
@@ -132,22 +146,30 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
   void _markReady(Map<String, dynamic> order) {
     setState(() {
       _preparingOrders.remove(order);
-      _readyOrders.insert(0, {
-        'id': order['id'],
-        'customer': order['customer'],
-        'items': order['items'],
-        'rider': 'Assigned Fleet Rider (Honda Click • MVC 1234)',
-        'total': order['total'],
-        'time': 'Packed just now',
-        'riderStatus': 'Rider assigned & en route',
-      });
+      _readyOrders.insert(
+        0,
+        {
+          'id': order['id'],
+          'customer': order['customer'],
+          'items': order['items'],
+          'rider': 'Assigned Fleet Rider (Honda Click • MVC 1234)',
+          'total': order['total'],
+          'time': 'Packed just now',
+          'riderStatus': 'Rider assigned & en route',
+        },
+      );
     });
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Order ${order['id']} marked as Ready for Rider Hand-Over!', style: GoogleFonts.poppins()),
+        content: Text(
+          'Order ${order['id']} marked as Ready for Rider Hand-Over!',
+          style: GoogleFonts.poppins(),
+        ),
         backgroundColor: Colors.green,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
       ),
     );
   }
@@ -158,10 +180,15 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
     });
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Order ${order['id']} successfully handed over to delivery rider!', style: GoogleFonts.poppins()),
+        content: Text(
+          'Order ${order['id']} successfully handed over to delivery rider!',
+          style: GoogleFonts.poppins(),
+        ),
         backgroundColor: brandColor,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
       ),
     );
   }
@@ -172,7 +199,9 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(28),
+        ),
       ),
       builder: (context) {
         return RestaurantEditProfileModal(
@@ -196,10 +225,15 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
             });
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('Store profile and operating hours updated!', style: GoogleFonts.poppins()),
+                content: Text(
+                  'Store profile and operating hours updated!',
+                  style: GoogleFonts.poppins(),
+                ),
                 backgroundColor: brandColor,
                 behavior: SnackBarBehavior.floating,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             );
           },
@@ -214,7 +248,9 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(28),
+        ),
       ),
       builder: (context) {
         return RestaurantBusinessIdModal(
@@ -222,10 +258,15 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
           onSave: (permitType, permitNumber, permitPhoto, ownerIdPhoto) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('Business Permit & ID ($permitType) submitted for verification!', style: GoogleFonts.poppins()),
+                content: Text(
+                  'Business Permit & ID ($permitType) submitted for verification!',
+                  style: GoogleFonts.poppins(),
+                ),
                 backgroundColor: Colors.green,
                 behavior: SnackBarBehavior.floating,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             );
           },
@@ -282,7 +323,11 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.kitchen_rounded, color: Color(0xFF0F172A), size: 22),
+            icon: const Icon(
+              Icons.kitchen_rounded,
+              color: Color(0xFF0F172A),
+              size: 22,
+            ),
             tooltip: 'Kitchen Display System (KDS)',
             onPressed: () {
               Navigator.push(
@@ -298,7 +343,11 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
           IconButton(
             icon: Stack(
               children: [
-                const Icon(Icons.notifications_none_rounded, color: Color(0xFF0F172A), size: 22),
+                const Icon(
+                  Icons.notifications_none_rounded,
+                  color: Color(0xFF0F172A),
+                  size: 22,
+                ),
                 Positioned(
                   right: 0,
                   top: 0,
@@ -326,7 +375,11 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
             },
           ),
           IconButton(
-            icon: const Icon(Icons.settings_outlined, color: Color(0xFF0F172A), size: 22),
+            icon: const Icon(
+              Icons.settings_outlined,
+              color: Color(0xFF0F172A),
+              size: 22,
+            ),
             tooltip: 'Settings',
             onPressed: () {
               Navigator.push(
@@ -363,8 +416,14 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
                   });
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text(_isAcceptingOrders ? 'Store is now ACCEPTING orders.' : 'Store is now CLOSED for new orders.'),
-                      backgroundColor: _isAcceptingOrders ? Colors.green : Colors.grey[700],
+                      content: Text(
+                        _isAcceptingOrders
+                            ? 'Store is now ACCEPTING orders.'
+                            : 'Store is now CLOSED for new orders.',
+                      ),
+                      backgroundColor: _isAcceptingOrders
+                          ? Colors.green
+                          : Colors.grey[700],
                       behavior: SnackBarBehavior.floating,
                     ),
                   );
@@ -402,8 +461,14 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
           backgroundColor: Colors.white,
           selectedItemColor: brandColor,
           unselectedItemColor: Colors.grey[500],
-          selectedLabelStyle: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.bold),
-          unselectedLabelStyle: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.w500),
+          selectedLabelStyle: GoogleFonts.poppins(
+            fontSize: 11,
+            fontWeight: FontWeight.bold,
+          ),
+          unselectedLabelStyle: GoogleFonts.poppins(
+            fontSize: 11,
+            fontWeight: FontWeight.w500,
+          ),
           items: [
             BottomNavigationBarItem(
               icon: Stack(
@@ -424,32 +489,50 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
                     ),
                 ],
               ),
-              activeIcon: const Icon(Icons.inbox_rounded, size: 26),
+              activeIcon: const Icon(
+                Icons.inbox_rounded,
+                size: 26,
+              ),
               label: 'Incoming (${_incomingOrders.length})',
             ),
             BottomNavigationBarItem(
               icon: const Icon(Icons.outdoor_grill_rounded),
-              activeIcon: const Icon(Icons.outdoor_grill_rounded, size: 26),
+              activeIcon: const Icon(
+                Icons.outdoor_grill_rounded,
+                size: 26,
+              ),
               label: 'Preparing (${_preparingOrders.length})',
             ),
             BottomNavigationBarItem(
               icon: const Icon(Icons.room_service_rounded),
-              activeIcon: const Icon(Icons.room_service_rounded, size: 26),
+              activeIcon: const Icon(
+                Icons.room_service_rounded,
+                size: 26,
+              ),
               label: 'Ready (${_readyOrders.length})',
             ),
             BottomNavigationBarItem(
               icon: const Icon(Icons.inventory_2_rounded),
-              activeIcon: const Icon(Icons.inventory_2_rounded, size: 26),
+              activeIcon: const Icon(
+                Icons.inventory_2_rounded,
+                size: 26,
+              ),
               label: 'Menu Stock',
             ),
             BottomNavigationBarItem(
               icon: const Icon(Icons.chat_bubble_outline_rounded),
-              activeIcon: const Icon(Icons.chat_bubble_rounded, size: 26),
+              activeIcon: const Icon(
+                Icons.chat_bubble_rounded,
+                size: 26,
+              ),
               label: 'Messages',
             ),
             BottomNavigationBarItem(
               icon: const Icon(Icons.store_rounded),
-              activeIcon: const Icon(Icons.store_rounded, size: 26),
+              activeIcon: const Icon(
+                Icons.store_rounded,
+                size: 26,
+              ),
               label: 'Profile',
             ),
           ],
@@ -507,7 +590,9 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
               context,
               MaterialPageRoute(
                 builder: (context) {
-                  return RestaurantSettingsScreen(merchantEmail: widget.merchantEmail);
+                  return RestaurantSettingsScreen(
+                    merchantEmail: widget.merchantEmail,
+                  );
                 },
               ),
             );
