@@ -13,6 +13,7 @@ import 'feedback_screen.dart';
 import 'profile_setup_screen.dart';
 import 'favorites_screen.dart';
 import 'coupon_screen.dart';
+import 'notification_inbox_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
