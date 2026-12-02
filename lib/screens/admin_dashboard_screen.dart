@@ -14,10 +14,16 @@ import '../widgets/admin/custom_curved_nav_bar.dart';
 
 class AdminDashboardScreen extends StatefulWidget {
   final String adminEmail;
-  const AdminDashboardScreen({super.key, this.adminEmail = 'Admin01'});
+
+  const AdminDashboardScreen({
+    super.key,
+    this.adminEmail = 'Admin01',
+  });
 
   @override
-  State<AdminDashboardScreen> createState() => _AdminDashboardScreenState();
+  State<AdminDashboardScreen> createState() {
+    return _AdminDashboardScreenState();
+  }
 }
 
 class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
@@ -50,32 +56,51 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 
   void _showAddFoodModal(BuildContext context) {
-    final titleController = TextEditingController();
-    final priceController = TextEditingController();
+    final TextEditingController titleController = TextEditingController();
+    final TextEditingController priceController = TextEditingController();
 
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(24),
+        ),
+      ),
       builder: (context) {
         return Padding(
-          padding: EdgeInsets.fromLTRB(24, 24, 24, MediaQuery.of(context).viewInsets.bottom + 24),
+          padding: EdgeInsets.fromLTRB(
+            24,
+            24,
+            24,
+            MediaQuery.of(context).viewInsets.bottom + 24,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Add New Food Item', style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.bold)),
+              Text(
+                'Add New Food Item',
+                style: GoogleFonts.poppins(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               const SizedBox(height: 16),
               TextField(
                 controller: titleController,
-                decoration: const InputDecoration(labelText: 'Food Title (e.g. Sizzling Sisig)'),
+                decoration: const InputDecoration(
+                  labelText: 'Food Title (e.g. Sizzling Sisig)',
+                ),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: priceController,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Price (e.g. ₱195.00)'),
+                decoration: const InputDecoration(
+                  labelText: 'Price (e.g. ₱195.00)',
+                ),
               ),
               const SizedBox(height: 24),
               SizedBox(
@@ -88,7 +113,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                         allFoodItems.add({
                           'title': titleController.text,
                           'subtitle': 'New Admin Creation',
-                          'price': priceController.text.contains('₱') ? priceController.text : '₱${priceController.text}',
+                          'price': priceController.text.contains('₱')
+                              ? priceController.text
+                              : '₱${priceController.text}',
                           'rating': '5.0',
                           'category': 'Home-Style',
                           'image': 'https://images.unsplash.com/photo-1547592166-23ac45744acd?q=80&w=500&auto=format&fit=crop',
@@ -110,8 +137,16 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       );
                     }
                   },
-                  style: ElevatedButton.styleFrom(backgroundColor: brandColor),
-                  child: const Text('Add to Menu', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: brandColor,
+                  ),
+                  child: const Text(
+                    'Add to Menu',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -159,7 +194,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           IconButton(
             icon: Stack(
               children: [
-                const Icon(Icons.notifications_none_rounded, color: Colors.white, size: 22),
+                const Icon(
+                  Icons.notifications_none_rounded,
+                  color: Colors.white,
+                  size: 22,
+                ),
                 Positioned(
                   right: 0,
                   top: 0,
@@ -187,7 +226,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             },
           ),
           IconButton(
-            icon: const Icon(Icons.settings_outlined, color: Colors.white, size: 22),
+            icon: const Icon(
+              Icons.settings_outlined,
+              color: Colors.white,
+              size: 22,
+            ),
             tooltip: 'Admin Settings',
             onPressed: () async {
               final updatedAvatar = await Navigator.push<String>(
@@ -218,79 +261,47 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           const SizedBox(width: 8),
         ],
       ),
-      body: IndexedStack(
-        index: _selectedTab,
-        children: [
-          SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            child: AdminHeaderCard(
-              brandColor: brandColor,
-              adminAvatarUrl: _adminAvatarUrl,
-              onTapAssignRider: () {
-                setState(() {
-                  _selectedTab = 2;
-                });
-              },
-              onTapManageOrders: () {
-                setState(() {
-                  _selectedTab = 1;
-                });
-              },
-              onTapManageRiders: () {
-                setState(() {
-                  _selectedTab = 2;
-                });
-              },
+      body: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: Column(
+          children: [
+            if (_selectedTab < 3)
+              AdminHeaderCard(
+                adminEmail: widget.adminEmail,
+                avatarUrl: _adminAvatarUrl,
+                brandColor: brandColor,
+                onTapAddFood: () {
+                  _showAddFoodModal(context);
+                },
+              ),
+            Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: _buildSelectedTabContent(),
             ),
-          ),
-          SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.all(20.0),
-            child: AdminOrdersTab(brandColor: brandColor),
-          ),
-          SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.all(20.0),
-            child: AdminRidersTab(brandColor: brandColor),
-          ),
-          SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.all(20.0),
-            child: AdminReportsTab(brandColor: brandColor),
-          ),
-        ],
+          ],
+        ),
       ),
       bottomNavigationBar: CustomCurvedNavBar(
-        currentIndex: _selectedTab,
-        brandColor: brandColor,
+        selectedIndex: _selectedTab,
         onTap: (index) {
           setState(() {
             _selectedTab = index;
           });
         },
-        items: const [
-          CustomCurvedNavBarItem(
-            icon: Icons.home_outlined,
-            activeIcon: Icons.home_rounded,
-            label: 'Home',
-          ),
-          CustomCurvedNavBarItem(
-            icon: Icons.assignment_outlined,
-            activeIcon: Icons.assignment_rounded,
-            label: 'Orders',
-          ),
-          CustomCurvedNavBarItem(
-            icon: Icons.two_wheeler_outlined,
-            activeIcon: Icons.two_wheeler_rounded,
-            label: 'Riders',
-          ),
-          CustomCurvedNavBarItem(
-            icon: Icons.bar_chart_outlined,
-            activeIcon: Icons.bar_chart_rounded,
-            label: 'Reports',
-          ),
-        ],
+        brandColor: brandColor,
       ),
     );
+  }
+
+  Widget _buildSelectedTabContent() {
+    switch (_selectedTab) {
+      case 1:
+        return AdminRidersTab(brandColor: brandColor);
+      case 2:
+        return AdminReportsTab(brandColor: brandColor);
+      case 0:
+      default:
+        return AdminOrdersTab(brandColor: brandColor);
+    }
   }
 }
