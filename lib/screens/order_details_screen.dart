@@ -179,9 +179,7 @@ class OrderDetailsScreen extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 4),
                                 Text(
-                                  order.customerPhone.isNotEmpty
-                                      ? order.customerPhone
-                                      : '+63 917 888 9900',
+                                  order.customerPhone,
                                   style: GoogleFonts.poppins(
                                     fontSize: 12,
                                     color: const Color(0xFF64748B),
