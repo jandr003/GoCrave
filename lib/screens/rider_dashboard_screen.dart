@@ -17,6 +17,7 @@ import '../widgets/rider/rider_weather_advisory_widget.dart';
 
 class RiderDashboardScreen extends StatefulWidget {
   final String riderEmail;
+
   const RiderDashboardScreen({
     super.key,
     this.riderEmail = 'rider@gocrave.app',
@@ -55,7 +56,6 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
   ];
 
   final List<Map<String, dynamic>> _availableRequests = [];
-
   final List<Map<String, dynamic>> _completedHistory = [];
 
   void _acceptDelivery(Map<String, dynamic> request) {
@@ -66,7 +66,10 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
     });
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Accepted delivery task ${request['id']}!', style: GoogleFonts.poppins()),
+        content: Text(
+          'Accepted delivery task ${request['id']}!',
+          style: GoogleFonts.poppins(),
+        ),
         backgroundColor: brandColor,
         behavior: SnackBarBehavior.floating,
       ),
@@ -80,7 +83,10 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
       });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Delivery step updated to milestone #$_taskStep', style: GoogleFonts.poppins()),
+          content: Text(
+            'Delivery step updated to milestone #$_taskStep',
+            style: GoogleFonts.poppins(),
+          ),
           backgroundColor: brandColor,
           behavior: SnackBarBehavior.floating,
         ),
@@ -95,17 +101,22 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
       return;
     }
 
-    final double payoutVal = double.tryParse(_activeTask!['payout'].replaceAll('₱', '')) ?? 85.0;
+    final double payoutVal = double.tryParse(
+      _activeTask!['payout'].replaceAll('₱', ''),
+    ) ?? 85.0;
 
     setState(() {
-      _completedHistory.insert(0, {
-        'id': _activeTask!['id'],
-        'restaurant': _activeTask!['restaurant'],
-        'customer': _activeTask!['customer'],
-        'payout': _activeTask!['payout'],
-        'date': 'Just now • Completed',
-        'status': 'Delivered',
-      });
+      _completedHistory.insert(
+        0,
+        {
+          'id': _activeTask!['id'],
+          'restaurant': _activeTask!['restaurant'],
+          'customer': _activeTask!['customer'],
+          'payout': _activeTask!['payout'],
+          'date': 'Just now • Completed',
+          'status': 'Delivered',
+        },
+      );
       _todayEarnings += payoutVal;
       _completedTripsCount++;
       _activeTask = null;
@@ -116,7 +127,9 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
       context: context,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(28),
+        ),
       ),
       builder: (context) {
         return Padding(
@@ -130,18 +143,28 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                   color: Color(0xFFE8F5E9),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.check_circle_rounded, color: Color(0xFF2E7D32), size: 54),
+                child: const Icon(
+                  Icons.check_circle_rounded,
+                  color: Color(0xFF2E7D32),
+                  size: 54,
+                ),
               ),
               const SizedBox(height: 16),
               Text(
                 'Delivery Completed!',
-                style: GoogleFonts.poppins(fontSize: 22, fontWeight: FontWeight.bold),
+                style: GoogleFonts.poppins(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 6),
               Text(
                 'You earned ₱${payoutVal.toStringAsFixed(2)} + ₱15 Tip on this trip!',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[600]),
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  color: Colors.grey[600],
+                ),
               ),
               const SizedBox(height: 24),
               SizedBox(
@@ -153,11 +176,17 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: brandColor,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
                   ),
                   child: Text(
                     'Great! Back to Dashboard',
-                    style: GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+                    style: GoogleFonts.poppins(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ),
@@ -174,7 +203,9 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(28),
+        ),
       ),
       builder: (context) {
         return RiderEditProfileModal(
@@ -193,10 +224,15 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
             });
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('Rider profile updated successfully!', style: GoogleFonts.poppins()),
+                content: Text(
+                  'Rider profile updated successfully!',
+                  style: GoogleFonts.poppins(),
+                ),
                 backgroundColor: brandColor,
                 behavior: SnackBarBehavior.floating,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             );
           },
@@ -211,7 +247,9 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(28),
+        ),
       ),
       builder: (context) {
         return RiderGovernmentIdModal(
@@ -219,10 +257,15 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
           onSave: (idType, idNumber, frontPhoto, backPhoto) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('Government ID ($idType) submitted for verification!', style: GoogleFonts.poppins()),
+                content: Text(
+                  'Government ID ($idType) submitted for verification!',
+                  style: GoogleFonts.poppins(),
+                ),
                 backgroundColor: Colors.green,
                 behavior: SnackBarBehavior.floating,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             );
           },
@@ -281,7 +324,11 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
           IconButton(
             icon: Stack(
               children: [
-                const Icon(Icons.notifications_none_rounded, color: Color(0xFF0F172A), size: 22),
+                const Icon(
+                  Icons.notifications_none_rounded,
+                  color: Color(0xFF0F172A),
+                  size: 22,
+                ),
                 Positioned(
                   right: 0,
                   top: 0,
@@ -309,7 +356,11 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
             },
           ),
           IconButton(
-            icon: const Icon(Icons.settings_outlined, color: Color(0xFF0F172A), size: 22),
+            icon: const Icon(
+              Icons.settings_outlined,
+              color: Color(0xFF0F172A),
+              size: 22,
+            ),
             tooltip: 'Settings',
             onPressed: () {
               Navigator.push(
@@ -357,8 +408,14 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                   });
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text(_isOnline ? 'You are now ONLINE and available for orders!' : 'You are now OFFLINE.'),
-                      backgroundColor: _isOnline ? Colors.green : Colors.grey[700],
+                      content: Text(
+                        _isOnline
+                            ? 'You are now ONLINE and available for orders!'
+                            : 'You are now OFFLINE.',
+                      ),
+                      backgroundColor: _isOnline
+                          ? Colors.green
+                          : Colors.grey[700],
                       behavior: SnackBarBehavior.floating,
                     ),
                   );
@@ -396,12 +453,21 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
           backgroundColor: Colors.white,
           selectedItemColor: brandColor,
           unselectedItemColor: Colors.grey[500],
-          selectedLabelStyle: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.bold),
-          unselectedLabelStyle: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.w500),
+          selectedLabelStyle: GoogleFonts.poppins(
+            fontSize: 11,
+            fontWeight: FontWeight.bold,
+          ),
+          unselectedLabelStyle: GoogleFonts.poppins(
+            fontSize: 11,
+            fontWeight: FontWeight.w500,
+          ),
           items: [
             BottomNavigationBarItem(
               icon: const Icon(Icons.radar_rounded),
-              activeIcon: const Icon(Icons.radar_rounded, size: 26),
+              activeIcon: const Icon(
+                Icons.radar_rounded,
+                size: 26,
+              ),
               label: 'Deliveries (${_availableRequests.length})',
             ),
             BottomNavigationBarItem(
@@ -423,22 +489,34 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
                     ),
                 ],
               ),
-              activeIcon: const Icon(Icons.near_me_rounded, size: 26),
+              activeIcon: const Icon(
+                Icons.near_me_rounded,
+                size: 26,
+              ),
               label: 'Active Task',
             ),
             BottomNavigationBarItem(
               icon: const Icon(Icons.history_rounded),
-              activeIcon: const Icon(Icons.history_rounded, size: 26),
+              activeIcon: const Icon(
+                Icons.history_rounded,
+                size: 26,
+              ),
               label: 'History',
             ),
             BottomNavigationBarItem(
               icon: const Icon(Icons.account_balance_wallet_rounded),
-              activeIcon: const Icon(Icons.account_balance_wallet_rounded, size: 26),
+              activeIcon: const Icon(
+                Icons.account_balance_wallet_rounded,
+                size: 26,
+              ),
               label: 'Wallet',
             ),
             BottomNavigationBarItem(
               icon: const Icon(Icons.account_circle_outlined),
-              activeIcon: const Icon(Icons.account_circle_rounded, size: 26),
+              activeIcon: const Icon(
+                Icons.account_circle_rounded,
+                size: 26,
+              ),
               label: 'Profile',
             ),
           ],
