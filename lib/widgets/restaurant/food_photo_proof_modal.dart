@@ -164,9 +164,9 @@ class _FoodPhotoProofModalState extends State<FoodPhotoProofModal> {
                     children: [
                       Image.network(_foodPhoto, fit: BoxFit.cover),
                       Container(color: Colors.black.withOpacity(0.25)),
-                      if (_isUploadingPhoto) {
-                        const Center(child: CircularProgressIndicator(color: Colors.white));
-                      } else {
+                      if (_isUploadingPhoto)
+                        const Center(child: CircularProgressIndicator(color: Colors.white))
+                      else
                         Center(
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
@@ -186,8 +186,7 @@ class _FoodPhotoProofModalState extends State<FoodPhotoProofModal> {
                               ),
                             ],
                           ),
-                        );
-                      },
+                        ),
                     ],
                   ),
                 ),
