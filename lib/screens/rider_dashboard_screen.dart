@@ -54,47 +54,9 @@ class _RiderDashboardScreenState extends State<RiderDashboardScreen> {
     'https://api.dicebear.com/7.x/adventurer/png?seed=RiderLeo&scale=120',
   ];
 
-  final List<Map<String, dynamic>> _availableRequests = [
-    {
-      'id': '#GOC98231',
-      'restaurant': 'Jollibee - Malolos',
-      'restoAddress': 'McArthur Highway, Malolos, Bulacan',
-      'customer': 'Maria Clara',
-      'customerAddress': 'Brgy. San Vicente, Malolos City',
-      'distance': '2.4 km',
-      'payout': '₱85.00',
-      'items': 'ChickenJoy Bucket Meal (x1)',
-    },
-    {
-      'id': '#GOC98232',
-      'restaurant': 'McDonald\'s - Malolos Crossing',
-      'restoAddress': 'Crossing, Malolos, Bulacan',
-      'customer': 'Crisostomo Ibarra',
-      'customerAddress': 'Brgy. San Juan, Malolos City',
-      'distance': '1.8 km',
-      'payout': '₱70.00',
-      'items': 'Big Mac Extra Value Meal (x2)',
-    },
-  ];
+  final List<Map<String, dynamic>> _availableRequests = [];
 
-  final List<Map<String, dynamic>> _completedHistory = [
-    {
-      'id': '#GOC98200',
-      'restaurant': 'Bulacan Goto King',
-      'customer': 'Simoun P.',
-      'payout': '₱95.00',
-      'date': 'Today • 11:30 AM',
-      'status': 'Delivered',
-    },
-    {
-      'id': ' #GOC98185',
-      'restaurant': 'Malolos Litson Manok',
-      'customer': 'Basilio S.',
-      'payout': '₱120.00',
-      'date': 'Yesterday • 6:45 PM',
-      'status': 'Delivered',
-    },
-  ];
+  final List<Map<String, dynamic>> _completedHistory = [];
 
   void _acceptDelivery(Map<String, dynamic> request) {
     setState(() {

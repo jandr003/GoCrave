@@ -6,51 +6,13 @@ class ChatListScreen extends StatefulWidget {
   const ChatListScreen({super.key});
 
   @override
-  State<ChatListScreen> createState() => _ChatListScreenState();
+  State<ChatListScreen> createState() {
+    return _ChatListScreenState();
+  }
 }
 
 class _ChatListScreenState extends State<ChatListScreen> {
-  final List<Map<String, dynamic>> _conversations = [
-    {
-      'id': '1',
-      'name': 'Ramon Castillo',
-      'role': 'Delivery Rider',
-      'roleColor': const Color(0xFF2E7D32),
-      'roleBg': const Color(0xFFE8F5E9),
-      'avatar': 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200&auto=format&fit=crop',
-      'lastMessage': 'Nasa biyahe na po ako papunta dyan dala ang order nyo.',
-      'time': '2 mins ago',
-      'unreadCount': 1,
-      'isOnline': true,
-      'orderId': '#GOC98231',
-    },
-    {
-      'id': '2',
-      'name': 'GoCrave Central Kitchen',
-      'role': 'Restaurant Merchant',
-      'roleColor': const Color(0xFFE65100),
-      'roleBg': const Color(0xFFFFF3E0),
-      'avatar': 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=200&auto=format&fit=crop',
-      'lastMessage': 'Niluluto na po ang inyong inorder na Juicy Beef Burger.',
-      'time': '15 mins ago',
-      'unreadCount': 0,
-      'isOnline': true,
-      'orderId': '#GOC98231',
-    },
-    {
-      'id': '3',
-      'name': 'GoCrave Customer Support',
-      'role': '24/7 Help Desk',
-      'roleColor': const Color(0xFF1565C0),
-      'roleBg': const Color(0xFFE3F2FD),
-      'avatar': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop',
-      'lastMessage': 'Hi Alexander! How can we assist you with your GoCrave account today?',
-      'time': 'Yesterday',
-      'unreadCount': 0,
-      'isOnline': true,
-      'orderId': null,
-    },
-  ];
+  final List<Map<String, dynamic>> _conversations = [];
 
   @override
   Widget build(BuildContext context) {
@@ -120,15 +82,24 @@ class _ChatListScreenState extends State<ChatListScreen> {
           ),
           const SizedBox(height: 12),
           Expanded(
-            child: ListView.builder(
-              physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              itemCount: _conversations.length,
-              itemBuilder: (context, index) {
-                final chat = _conversations[index];
-                return _buildConversationCard(context, chat, brandColor);
-              },
-            ),
+            child: _conversations.isEmpty
+                ? Center(
+                    child: Text(
+                      'No active conversations found',
+                      style: GoogleFonts.poppins(
+                        color: const Color(0xFF64748B),
+                      ),
+                    ),
+                  )
+                : ListView.builder(
+                    physics: const BouncingScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    itemCount: _conversations.length,
+                    itemBuilder: (context, index) {
+                      final chat = _conversations[index];
+                      return _buildConversationCard(context, chat, brandColor);
+                    },
+                  ),
           ),
         ],
       ),
