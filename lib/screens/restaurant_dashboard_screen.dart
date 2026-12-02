@@ -350,8 +350,8 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
           children: [
             if (_selectedTab < 5)
               RestaurantHeaderCard(
-                storeName: _storeName,
-                branchAddress: _branchAddress,
+                staffName: _storeName,
+                staffId: '#REST-501',
                 avatarUrl: _storeAvatarUrl,
                 isAcceptingOrders: _isAcceptingOrders,
                 todaySales: _todaySales,
@@ -369,8 +369,8 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
                     ),
                   );
                 },
-                onTapEditProfile: () {
-                  _showEditRiderProfileModal(context);
+                onTapAvatar: () {
+                  _showEditStoreProfileModal(context);
                 },
               ),
             Padding(
@@ -497,7 +497,7 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
           preparedOrdersCount: _preparedOrdersCount,
           brandColor: brandColor,
           onTapEditProfile: () {
-            _showEditRiderProfileModal(context);
+            _showEditStoreProfileModal(context);
           },
           onTapBusinessPermit: () {
             _showRestaurantBusinessIdModal(context);
@@ -527,6 +527,7 @@ class _RestaurantDashboardScreenState extends State<RestaurantDashboardScreen> {
       case 0:
       default:
         return RestaurantIncomingTab(
+          isAcceptingOrders: _isAcceptingOrders,
           incomingOrders: _incomingOrders,
           brandColor: brandColor,
           onAcceptOrder: _acceptOrder,
